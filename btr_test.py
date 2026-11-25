@@ -24,7 +24,7 @@ for row in routes.rows[1:]:
     cell = row.split(sep=",")
     try:
         if "MAX" in cell[2]:
-            BRT_list.append(BusRoute(cell[0],cell[2],[]))
+            BRT_list.append(BusRoute(cell[0],cell[2],None))
     except IndexError:
         pass
 
@@ -36,22 +36,21 @@ for row in trips.rows[1:]:
     try:
         for b in range(len(BRT_list)):
             if cell[0] in BRT_list[b].route_id:
-                BRT_list[b].stops = cell[6]
+                BRT_list[b].stops.add(cell[6])
     except IndexError:
         pass          
 
 shapes = Opener("shapes.txt")
 shapes.open_file()
-
-for row in trips.rows[1:]:
-    cell = row.split(sep=",")
-    try:
-        for b in range(len(BRT_list)):
-            if cell[0] in BRT_list[b].stops:
-                BRT_list[b][2].stops = 
-    except TypeError:
-        pass          
-
-           
+for bus in BRT_list:
+    for row in trips.rows[1:]:
+        cell = row.split(sep=",")
+        if cell[0] in bus.stops:
+            bus.stops.update(cell[0])
+            
+for i in BRT_list:
+    
+    print(i.describe())
+"""
 for b in range(len(BRT_list)):
-    print(BRT_list[b].describe())
+    print(BRT_list[b].describe())"""

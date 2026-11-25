@@ -6,8 +6,7 @@ class TranistRoute(ABC):
     def __init__(self,route_id,name,stops):
         self.route_id = route_id
         self.name = name
-        self.stops = stops
-        
+        self.stops = set()
     @abstractmethod
     def typical_headway(self):
         pass
