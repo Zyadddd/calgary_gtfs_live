@@ -49,7 +49,3 @@ class Vehicle:
     long: float
     next_stop: str
     
-"""if __name__ == "__main__":
-    
-    bus1 = BusRoute("1-1","bussy_bus",[1,2,3,4])
-    print(bus1.describe())"""
