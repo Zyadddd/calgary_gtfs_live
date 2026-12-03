@@ -1,12 +1,12 @@
 import csv
 from TransitRoute import Stop
-from static_trips_routes_parsing import bus_trip_ids_by_route, BRT_list, train_trip_ids_by_route
+from static_trips_routes_parsing import trip_ids_by_route, BRT_list, CTRAIN_list
 
 # 1. Pick one trip for each route
 trip_for_route = {}
-for route_id in bus_trip_ids_by_route:
-    trip_list = list(bus_trip_ids_by_route[route_id])   # set -> list
-    trip_for_route[route_id] = trip_list[0]         # take the first one (assuming all trips have the same ammount of stops which they should)
+for route_id in trip_ids_by_route:
+    trip_list = list(trip_ids_by_route[route_id])   # set -> list
+    trip_for_route[route_id] = trip_list[0]       # take the first one (assuming all trips have the same ammount of stops which they should)
 
 # 2. Make a list of just those chosen trips
 chosen_trips = []
@@ -39,7 +39,7 @@ with open("GTFS/stops.txt", "r", encoding="utf-8-sig", newline="") as file:
         all_stops[stop_id] = Stop(stop_id, name, lat, lon)
 
 # 5. Give each route its stops, in order
-for route in BRT_list:
+for route in BRT_list+CTRAIN_list:
     trip_id = trip_for_route[route.route_id]
     pairs = rows_by_trip[trip_id]
     pairs.sort()                         # sorts by stop_sequence
@@ -48,4 +48,4 @@ for route in BRT_list:
         stop_list.append(all_stops[stop_id])
     route.stops = stop_list
 
-print(BRT_list[0].describe())
+print(CTRAIN_list[1])
