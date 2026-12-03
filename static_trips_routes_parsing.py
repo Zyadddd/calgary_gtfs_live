@@ -38,8 +38,7 @@ route_col = header.index("route_id")
 trip_col = header.index("trip_id")
 
 #2.1 Create Dictionaries Pairing bus/ctrain routes with all associated trip_ids
-bus_trip_ids_by_route = {bus.route_id: set() for bus in BRT_list}
-train_trip_ids_by_route = {train.route_id: set() for train in CTRAIN_list}
+trip_ids_by_route = {bus.route_id: set() for bus in BRT_list} | {train.route_id: set() for train in CTRAIN_list}
 
 #2.2 iterate through the rows of trips.txt and add the trips to the dictionary with route_id as key trip_ids_by_route
 for row in trips.rows[1:]:
@@ -47,7 +46,5 @@ for row in trips.rows[1:]:
     if len(cell) <= max(route_col, trip_col):
         continue                       # blank line at the end of the file
     route_id = cell[route_col]
-    if route_id in bus_trip_ids_by_route:  # exact match against the dict's keys
-        bus_trip_ids_by_route[route_id].add(cell[trip_col])
-    elif route_id in train_trip_ids_by_route:  # exact match against the dict's keys
-        train_trip_ids_by_route[route_id].add(cell[trip_col])
+    if route_id in trip_ids_by_route:  # exact match against the dict's keys
+        trip_ids_by_route[route_id].add(cell[trip_col])
