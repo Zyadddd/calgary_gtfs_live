@@ -4,6 +4,7 @@ import json
 from datetime import datetime
 from TransitRoute import Vehicle
 from google.transit import gtfs_realtime_pb2
+from btr_static_stops_parsing import all_stops
 
 live_feed = "https://calgary.ca"
 
@@ -23,6 +24,8 @@ feed.ParseFromString(feed_data)
 # with open(filename, "w", encoding="utf-8") as f:
 #     json.dump(feed_data, f, indent=2, ensure_ascii=False)
 
+stops = all_stops
+
 vehicles = []
 for entity in feed.entity[:5]:
     position = entity.vehicle
@@ -32,6 +35,12 @@ for entity in feed.entity[:5]:
                       lat=position.position.latitude, 
                       long=position.position.longitude, 
                       next_stop="")
+    if vehicle.lat and vehicle.long in stops:
+        target_id = vehicle.vehicle_id
+        for stop_id in stops:
+            if stop_id == target_id:
+                vehicle.name = target_id
+                break
     vehicles.append(vehicle)
                 
 print(vehicles)
