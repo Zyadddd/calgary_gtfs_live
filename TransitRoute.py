@@ -9,7 +9,7 @@ class Stop:
     lat: float
     lon: float
 
-#Abstract Class TransitRoute Not directly insatiable but will be the 
+#Abstract Class TransitRoute Not directly insatiable but will be the template for BusRoute and TrainRoute
 class TransitRoute(ABC):
 
     def __init__(self, route_id: str, name: str, stops: list[Stop] | None = None) -> None:

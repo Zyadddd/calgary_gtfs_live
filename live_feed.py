@@ -2,7 +2,7 @@ import requests
 from google.protobuf.message import DecodeError
 from google.transit import gtfs_realtime_pb2
 from TransitRoute import Vehicle
-from static_trips_routes_parsing import trip_ids_by_route
+from static_trips_routes_parsing import trip_ids_by_route,BRT_list
 
 FEED_URL = "https://data.calgary.ca/download/am7c-qe3u/application%2Foctet-stream"
 SNAPSHOT = "vehiclepositions.pb"
@@ -74,6 +74,17 @@ if __name__ == "__main__":
 
     feed = load_feed()
     vehicles = get_vehicles()
+    route_to_vehicles = {}
+    
+    for vehicle in vehicles:
+        try:
+            route_id = trip_to_route[vehicle.trip_id]
+            for b in BRT_list:
+                if route_id == b.route_id:
+                    print(b.name)
+        except KeyError:
+            continue
+        
     
     #print(feed.entity[0])          # every field the feed sets for one entity
     

@@ -6,5 +6,7 @@ class TransitNetwork:
         self.stops = stops
         self.vehicles = vehicles
         
-    def incoming_vehicle(Stop):
+    def incoming_vehicle(stop):
         pass
+    
+    
