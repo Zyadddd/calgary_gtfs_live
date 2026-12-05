@@ -1,3 +1,5 @@
 __pycache__/
 .vscode/
 *.pyc
+transit_tracker_venv/
+vehiclepositions.pb
