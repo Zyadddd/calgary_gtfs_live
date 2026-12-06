@@ -1,7 +1,7 @@
 from abc import abstractmethod,ABC
 from dataclasses import dataclass
 
-
+#Data class Stop
 @dataclass
 class Stop:
     stop_id: str
@@ -9,6 +9,7 @@ class Stop:
     lat: float
     lon: float
 
+#Abstract Class TransitRoute Not directly insatiable but will be the 
 class TransitRoute(ABC):
 
     def __init__(self, route_id: str, name: str, stops: list[Stop] | None = None) -> None:
@@ -43,9 +44,10 @@ class TrainRoute(TransitRoute):
     
 @dataclass
 class Vehicle:
+    trip_id: str
     vehicle_id: str
     name: str
     lat: float
     long: float
     next_stop: str
-    
+    route_id: str
