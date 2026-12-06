@@ -4,7 +4,7 @@ from datetime import datetime
 
 # This code takes a current row and use it to find the current and next stop's distance and time data.
 
-
+# This function will come in handy for converting the given time format of "h:m:s" to "h.m" so it can be used in calculations later
 def clean_times(time_input):
     for i in time_input:
         if isinstance == str:
@@ -12,7 +12,7 @@ def clean_times(time_input):
             clean_time = clean_time[:5]
     return float
 
-
+# Opens the stop_times file
 with open("GTFS/stop_times.txt", "r", encoding="utf-8-sig", newline="") as file:
     reader = csv.DictReader(file)
 
@@ -26,10 +26,11 @@ with open("GTFS/stop_times.txt", "r", encoding="utf-8-sig", newline="") as file:
         time2 = next_row["arrival_time"]
         departure = clean_times(time1)
         arrival = clean_times(time2)
-
-    def eta_calculator(arrival, departure):
+#
+    def eta_calculator(current_distance, next_distance, arrival, departure):
+        displacement = next_distance - current_distance
         time_change = arrival - departure
         current_time_stats = datetime.now()
         current_time = current_time_stats.time()
         eta = clean_times(current_time) + time_change
-        return eta
+        return f"Trip Id: {trip_id}, Distance to Next Stop: {displacement}, Time to next stop: {time_change} Eta: {eta}"
