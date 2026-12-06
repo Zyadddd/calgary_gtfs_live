@@ -1,7 +1,0 @@
-hello
-
-this is testing uploading
-
-I finally got git working.
-
-After the commotion
