@@ -12,4 +12,7 @@ with open("GTFS/stop_times.txt", "r", encoding="utf-8-sig", newline="") as file:
         shape_dist_traveled = current_row["shape_dist_traveled"]
         current_stop_distance = float(current_row["shape_dist_traveled"])
         next_stop_distance = float(next_row["shape_dist_traveled"])
+        time1 = float(current_row["departure_time"])
+        time2 = float(next_row["arrival_time"])
+        time_change = time2 - time1
         displacement = next_stop_distance - current_stop_distance
