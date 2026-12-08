@@ -4,26 +4,22 @@ from live_feed import get_vehicles
 from exceptions import InvalidStopError
 from console_displayable import show_results
 
-routes = CTRAIN_list+BRT_list
+routes = CTRAIN_list+BRT_list #concatenates BRT and C-train lists
 stops = list(all_stops.values())
-vehicles = get_vehicles()
+vehicles = get_vehicles() # calls get vehicle function
 
-network = TransitNetwork(routes,stops,vehicles)
+network = TransitNetwork(routes,stops,vehicles) # initialize the Transit Network Class!!!
 
-def refresh():
+def refresh(): #refresh function refreshes feed
     network.update_vehicles(get_vehicles())
     print("(feed refreshed)")
-
-    for route in network.routes:
-        count = len(network.vehicles_by_route[route.route_id])
-        print(f"{route.name}: {count} vehicles")
 
 
 def main():
 
     print(f"Welcome to the Calgary Transit BRT/Ctrain Tracker\n\nThere are currently {len(vehicles)} vehicles being tracked\n")
     
-    run = True
+    run = True # run controler
     
     while run:
 
