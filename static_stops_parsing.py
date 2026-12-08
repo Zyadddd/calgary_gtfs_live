@@ -2,20 +2,20 @@ import csv
 from TransitRoute import Stop
 from static_trips_routes_parsing import trip_ids_by_route, BRT_list, CTRAIN_list
 
-# 1. picks first trip for each route
+# 1. pick first trip for each route (Asumption that all trips have the same stops) into a dictionary with as route_id key and trip as value
 trip_for_route = {}
 for route_id in trip_ids_by_route:
     trip_list = list(trip_ids_by_route[route_id])   # set -> list
     trip_for_route[route_id] = trip_list[0]       # take the first one (assuming all trips have the same ammount of stops which they should)
 
-# 2. makes list of chosen trips
+# 2. append chosen trips to list
 chosen_trips = []
 for route_id in trip_for_route:
     chosen_trips.append(trip_for_route[route_id])
 
-# 3. read stop_times.txt, keep only the rows containing trip id for thr BRT/Ctrain
+# 3. read stop_times.txt, keep only the rows containing trip_id for the BRT/Ctrain
 rows_by_trip = {} #trip id (key) to rows (value) dictionary
-for trip_id in chosen_trips:
+for trip_id in chosen_trips: 
     rows_by_trip[trip_id] = [] #trip id (key) to empty list 
 
 # 3.1 open stop_times.txt as a dictionary and itterate through the rows keeping sequence number and stop_id if the row matches the trip_id of one of chosen_trip
@@ -47,5 +47,3 @@ for route in BRT_list+CTRAIN_list:
     for sequence, stop_id in pairs:
         stop_list.append(all_stops[stop_id])
     route.stops = stop_list
-
-print(CTRAIN_list[1])
