@@ -13,7 +13,7 @@ def nearest_stop_index(route, lat, lon):
     return best_index
 
 
-def index_of_station(route, target_stop, max_dist=0.001):
+def index_of_station(route, target_stop, max_dist=0.0005):
     index = nearest_stop_index(route, target_stop.lat, target_stop.lon)
     stop = route.stops[index]
     dist = (stop.lat - target_stop.lat) ** 2 + (stop.lon - target_stop.lon) ** 2

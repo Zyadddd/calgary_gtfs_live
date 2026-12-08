@@ -50,4 +50,4 @@ def main():
                 first_run = False
                 refresh()
         
-main()
+#main()
