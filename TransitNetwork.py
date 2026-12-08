@@ -28,6 +28,21 @@ class TransitNetwork:
             raise InvalidStopError(f"Unknown stop: {name}")
         return self.stops_by_name[name]
     
+    def routes_without_live_vehicles(self, station_name):
+        target = self.find_stop(station_name)
+        results = []
+
+        for route in self.routes:
+            station_index = index_of_station(route, target)
+
+            if station_index is None:
+                continue
+
+            if not self.vehicles_by_route[route.route_id]:
+                results.append(route)
+
+        return results
+    
     def incoming_vehicles(self,stop_name):
         target = self.find_stop(stop_name)
         results = []

@@ -24,6 +24,8 @@ class TransitRoute(ABC):
     @abstractmethod
     def describe(self):
         pass
+    def display_info(self)->str:
+        return self.describe()
 
 class BusRoute(TransitRoute):
     def __init__(self,route_id,name,stops):
@@ -32,7 +34,7 @@ class BusRoute(TransitRoute):
     def typical_headway(self):
         return "1min"
     def describe(self):
-        return f"({self.route_id},{self.name},{self.stops})"
+        return f"BRT: {self.name}"
         
 class TrainRoute(TransitRoute):
     def __init__(self,route_id,name,stops):
@@ -40,7 +42,7 @@ class TrainRoute(TransitRoute):
     def typical_headway(self):
         return "1min"
     def describe(self):
-        return f"({self.route_id},{self.name},{self.stops})"
+        return f"C-Train: {self.name}"
     
 @dataclass
 class Vehicle:
@@ -51,3 +53,6 @@ class Vehicle:
     long: float
     next_stop: str
     route_id: str
+    
+    def display_info(self) -> str:
+        return f"vehicle {self.vehicle_id}"
