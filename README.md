@@ -7,6 +7,8 @@ Instalation:
 2. Install Dependancies from requirements.txt
 3. Run main.py and interact with the program in the console
 
+Running the Program:
+
 1. Uses
 The transit tracker requires you provide a location, this location must be a Station/Stop name from the stop_names column of GTFS/stops.txt the program currently only accepts stops names in this format but we plan to expand it to cover coordinates and pottentially adresses using the googlemaps API
 
