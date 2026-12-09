@@ -6,3 +6,4 @@ vehiclepositions.pb
 GTFS/
 .venv/
 *.pb
+*.ipynb
