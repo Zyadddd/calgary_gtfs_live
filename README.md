@@ -2,6 +2,8 @@ Overview:
 
 This Project is a Calgary transit tracker. It tracks BRT(MAX) busses and C-trains using live data from the City of Calgary / Calgary Transit's Live GTFS Feed
 
+[View Interactive Map](https://Zyadddd.github.io/calgary_gtfs_live/)
+
 Instalation:
 1. Download/Clone the Repository 
 2. Install Dependancies from requirements.txt
