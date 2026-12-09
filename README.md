@@ -37,9 +37,8 @@ console_view.py	- handles format and displaying station search results
 requirements.txt -list of project dependencies
 eta.py	Contains earlier experimental ETA code that is not used by the current application
 
-Team Contributions
+Contributions
 
-- Sam:  [eta.py] code, responsible for developing the automated pytest suite.
 - Zyad: [main.py,TransitRoute.py,TransitNetwork.py,opener.py,static_trips_routes_parsing.py,static_stops_parsing.py,live_feed.py,vehicle_distance_logic.py,exceptions.py,protocols.py,console_view.py] code. Static and live GTFS parsing, route and vehicle input validation, transit network, station search and distance logic, integration of the live feed, console interface, comments and documentation, Conceptual Design, Class Structure Desgin.
 
 AI Disclosure:
