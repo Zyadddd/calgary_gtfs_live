@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_5e441f3bc67c1e6414e16cdea260d27e {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_5e441f3bc67c1e6414e16cdea260d27e" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_5e441f3bc67c1e6414e16cdea260d27e = L.map(
+                "map_5e441f3bc67c1e6414e16cdea260d27e",
+                {
+                    center: [51.0447, -114.0719],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_e16e4e3893d58c4eaf11673eba717c01 = L.tileLayer(
+                "https://{s}about:sanitized{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://carto.com\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_e16e4e3893d58c4eaf11673eba717c01.addTo(map_5e441f3bc67c1e6414e16cdea260d27e);
+        
+    
+            var poly_line_1f2858ec2edfde86029099189a3653f8 = L.polyline(
+                [[51.134439, -114.235681], [51.122571, -114.207093], [51.103403, -114.161068], [51.086692, -114.131393], [51.080176, -114.123215], [51.071114, -114.115739], [51.065009, -114.103114], [51.062979, -114.091265], [51.056342, -114.084488], [51.046916, -114.079953], [51.046765, -114.074858], [51.046606, -114.068904], [51.046378, -114.061241], [51.046255, -114.056726], [51.038401, -114.058465], [51.031922, -114.059047], [51.017841, -114.061407], [50.997453, -114.065832], [50.979349, -114.073814], [50.964439, -114.076845], [50.954255, -114.074636], [50.936399, -114.069921], [50.923722, -114.073394], [50.910736, -114.070652], [50.89873, -114.068945]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3388ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_5e441f3bc67c1e6414e16cdea260d27e);
+        
+    
+            poly_line_1f2858ec2edfde86029099189a3653f8.bindTooltip(
+                `<div>
+                     "Red Line - Somerset - Bridlewood/Tuscany CTrain"
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_c5f2d4db0d7ae074fc492858fe1cd66b = L.polyline(
+                [[51.087007, -113.981828], [51.075169, -113.981828], [51.058996, -113.981824], [51.047134, -113.994797], [51.045564, -114.006589], [51.047408, -114.02553], [51.049003, -114.039855], [51.046354, -114.05672], [51.046574, -114.064383], [51.046803, -114.072416], [51.046969, -114.077971], [51.04723, -114.087697], [51.044856, -114.100198], [51.041603, -114.124256], [51.040547, -114.136596], [51.037942, -114.153369], [51.038152, -114.169585], [51.037605, -114.188486]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3388ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_5e441f3bc67c1e6414e16cdea260d27e);
+        
+    
+            poly_line_c5f2d4db0d7ae074fc492858fe1cd66b.bindTooltip(
+                `<div>
+                     "Blue Line - Saddletowne/69 Street CTrain"
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_3a05e34759ee7ec83894c9a93e5d59ae = L.polyline(
+                [[51.047054, -114.078824], [51.046734, -114.07613], [51.048679, -114.075494], [51.048424, -114.066763], [51.049146, -114.062593], [51.067759, -114.062342], [51.078201, -114.062411], [51.089104, -114.062317], [51.103064, -114.062317], [51.111197, -114.062256], [51.123094, -114.071237], [51.126162, -114.071243], [51.143221, -114.067713], [51.146209, -114.064003], [51.152146, -114.06472], [51.157378, -114.067849]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3388ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_5e441f3bc67c1e6414e16cdea260d27e);
+        
+    
+            poly_line_3a05e34759ee7ec83894c9a93e5d59ae.bindTooltip(
+                `<div>
+                     "MAX Green North Pointe/ City Centre"
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_e73e236469c95e915f148b0434c88854 = L.polyline(
+                [[51.086522, -114.132082], [51.081884, -114.129984], [51.075327, -114.145894], [51.068357, -114.128111], [51.066771, -114.105368], [51.066713, -114.089151], [51.066756, -114.070952], [51.066737, -114.061569], [51.066769, -114.055481], [51.066798, -114.042979], [51.066799, -114.012449], [51.074328, -113.981382], [51.081378, -113.969364], [51.082083, -113.958213], [51.086158, -113.95821], [51.091815, -113.958193], [51.10031, -113.958043], [51.106756, -113.949288], [51.114533, -113.946587], [51.120846, -113.946553], [51.12457, -113.948814]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3388ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_5e441f3bc67c1e6414e16cdea260d27e);
+        
+    
+            poly_line_e73e236469c95e915f148b0434c88854.bindTooltip(
+                `<div>
+                     "MAX Orange Brentwood/Saddletowne"
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_6ffccad30f17302c586db92a886aa249 = L.polyline(
+                [[51.048393, -114.065894], [51.047672, -114.068694], [51.047852, -114.074447], [51.047984, -114.079348], [51.037629, -114.11364], [51.030315, -114.118346], [51.024207, -114.118682], [51.010974, -114.127614], [51.005437, -114.118236], [50.987727, -114.096101], [50.980165, -114.095826], [50.973361, -114.095646], [50.961514, -114.107096], [50.960528, -114.118167], [50.953459, -114.118206], [50.940382, -114.118201], [50.93659, -114.117469]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3388ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_5e441f3bc67c1e6414e16cdea260d27e);
+        
+    
+            poly_line_6ffccad30f17302c586db92a886aa249.bindTooltip(
+                `<div>
+                     "MAX Yellow Woodpark/City Centre"
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_5c2f073d1d5ef493756cc16230c2a117 = L.polyline(
+                [[51.040166, -114.13604], [51.029738, -114.141304], [51.022629, -114.141309], [51.012341, -114.140485], [51.014409, -114.133724], [51.010974, -114.127614], [51.005437, -114.118236], [50.987727, -114.096101], [50.980165, -114.095826], [50.979439, -114.082524], [50.978835, -114.07516], [50.979455, -114.060527], [50.987078, -114.043111], [50.976766, -114.016023], [50.96286, -114.012049], [50.956865, -114.006986], [50.952187, -113.997086]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3388ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_5e441f3bc67c1e6414e16cdea260d27e);
+        
+    
+            poly_line_5c2f073d1d5ef493756cc16230c2a117.bindTooltip(
+                `<div>
+                     "MAX Teal Westbrook/Douglas Glen"
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_89a4d0c766f68e3f3eca092c6a6781fa = L.polyline(
+                [[51.046662, -114.06546], [51.044469, -114.062344], [51.044355, -114.057331], [51.043984, -114.048665], [51.043109, -114.040925], [51.04102, -114.033983], [51.03661, -114.021218], [51.037433, -113.993998], [51.037782, -113.985785], [51.037782, -113.980735], [51.037735, -113.969293], [51.037801, -113.95755], [51.037745, -113.942165], [51.037693, -113.929646], [51.037651, -113.911093], [51.040816, -113.911119]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3388ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_5e441f3bc67c1e6414e16cdea260d27e);
+        
+    
+            poly_line_89a4d0c766f68e3f3eca092c6a6781fa.bindTooltip(
+                `<div>
+                     "MAX Purple City Centre/East Hills"
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            tile_layer_e16e4e3893d58c4eaf11673eba717c01.addTo(map_5e441f3bc67c1e6414e16cdea260d27e);
+        
+</script>
+</html>

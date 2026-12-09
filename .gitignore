@@ -4,3 +4,4 @@ __pycache__/
 transit_tracker_venv/
 vehiclepositions.pb
 GTFS/
+.venv/
